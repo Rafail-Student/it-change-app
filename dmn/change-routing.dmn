@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0fm6cgb" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="change_routing" name="Δρομολόγηση αλλαγής">
+    <variable id="Variable_1" name="Δρομολόγηση αλλαγής" typeRef="Any" />
+    <decisionTable id="DecisionTable_0j42ot7">
+      <input id="Input_1" label="Τύπος αλλαγής">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>changeType</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_00j0c8r" label="Βαθμός κινδύνου">
+        <inputExpression id="LiteralExpression_0dbzfas" typeRef="number">
+          <text>riskScore</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Διαδρομή" name="route" typeRef="string" />
+      <output id="OutputClause_1av1ph7" label="Αιτιολογία" name="reason" typeRef="string" />
+      <rule id="DecisionRule_07aaqji">
+        <inputEntry id="UnaryTests_0gwt0ma">
+          <text>"standard"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09uzd73">
+          <text>[1..2]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1sb4hpz">
+          <text>"PRE_APPROVED"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07jyexf">
+          <text>"STANDARD_LOW_RISK"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1s9r91r">
+        <inputEntry id="UnaryTests_0vs9znd">
+          <text>"standard"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1j76zeh">
+          <text>[3..4]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_104c4s4">
+          <text>"CAB"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03an7xp">
+          <text>"STANDARD_MEDIUM_RISK"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1rz8z3k">
+        <inputEntry id="UnaryTests_1fzntg5">
+          <text>"normal"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1f6pii4">
+          <text>[1..4]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_12v2480">
+          <text>"CAB"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_096n7o7">
+          <text>"NORMAL_CHANGE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0qouvvc">
+        <inputEntry id="UnaryTests_0zjc2er">
+          <text>"emergency"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_186dl65">
+          <text>[1..4]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1fq6877">
+          <text>"CAB"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ri37qc">
+          <text>"EMERGENCY_CAB"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_02wjqw2">
+        <inputEntry id="UnaryTests_0l58hg8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0msh772">
+          <text>&gt;= 6</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0wi70z4">
+          <text>"DUAL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0aujyns">
+          <text>"HIGH_RISK"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_0y4hxdq_di" dmnElementRef="change_routing">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
